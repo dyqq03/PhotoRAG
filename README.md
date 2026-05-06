@@ -176,36 +176,19 @@ python .\scripts\photorrag\run_text_rag.py --question "晚上街边拍人像，�
 
 ## Docker 部署建议
 
-Docker 镜像应包含：
+Docker 镜像包含：
 
 - `scripts/`
 - `requirements.txt`
 - `photography_knowledge_main.jsonl`
 - `photography_knowledge_auxiliary.jsonl`
 
-不要把以下运行时数据打进镜像。它们不是部署前必须准备好的文件，而是应用运行后会自动生成的数据：
-
-- `.env`
-- `data/photorrag_app.sqlite3`
-- `data/uploaded_images/`
-- `data/milvus_ingest_report.json`
-- Milvus volume 数据
-
-推荐的容器结构：
-
-```text
-Streamlit 前端容器
-FastAPI 后端容器
-Milvus standalone / 外部 Milvus 服务
-SQLite 和上传图片挂载到 data volume
-```
-
 如果用 Docker Compose，建议：
 
 - 后端和前端都使用 `env_file: .env`。
 - 后端挂载 `./data:/app/data`，用于保存 SQLite、上传图片和入库报告。第一次启动时这个目录可以是空的，程序会自动创建 SQLite 数据库和上传目录。
 - Milvus、etcd、MinIO 使用独立 volume 持久化。
-- 不要使用 `docker compose down -v` 删除生产数据卷。
+- 使用 `docker compose down -v` 会删除生产数据卷。
 
 ## 数据说明
 
