@@ -1,0 +1,14 @@
+# PhotoRAG runtime dependencies.
+# 安装方式：python -m pip install -r requirements.txt
+langgraph>=0.2.46
+fastapi
+uvicorn[standard]
+python-multipart
+streamlit
+requests
+pymilvus
+pillow
+beautifulsoup4
+
+# Development / tests
+pytest
